@@ -76,7 +76,7 @@ jobs:
         run: corepack pnpm audit --audit-level=high
 
       - name: Búsqueda de secretos expuestos
-        uses: trufflesecurity/trufflehog@v3
+        uses: trufflesecurity/trufflehog@v3.74.0
         with:
           path: ./
           only-verified: false
