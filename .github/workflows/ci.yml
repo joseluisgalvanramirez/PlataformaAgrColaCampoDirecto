@@ -147,9 +147,26 @@ jobs:
           pnpm --dir server db:seed
 
       - name: Start API server
-        run: pnpm --dir server dev &
+        run: |
+          cd server
+          nohup pnpm dev > server.log 2>&1 &
+          echo $! > server.pid
         env:
           PORT: 3001
+
+      - name: Wait for API server to be ready
+        run: |
+          for i in $(seq 1 30); do
+            if curl -s http://localhost:3001/health > /dev/null 2>&1; then
+              echo "API server is ready"
+              exit 0
+            fi
+            echo "Waiting for API server... ($i/30)"
+            sleep 2
+          done
+          echo "API server did not start in time"
+          cat server.log
+          exit 1
 
       - name: Run Playwright tests
         run: pnpm exec playwright test
@@ -161,6 +178,14 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 7
+
+      - name: Stop API server
+        if: always()
+        run: |
+          if [ -f server.pid ]; then
+            kill $(cat server.pid) 2>/dev/null || true
+          fi
+          pkill -f "tsx watch src/index.ts" 2>/dev/null || true
 
   docker-build:
     runs-on: ubuntu-latest
