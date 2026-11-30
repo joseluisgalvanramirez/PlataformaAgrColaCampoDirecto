@@ -1,0 +1,10 @@
+{
+  "description": "Conecta agricultores con tiendas, restaurantes y consumidores para descubrir, comprar y vender productos frescos con pagos protegidos y trazabilidad.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

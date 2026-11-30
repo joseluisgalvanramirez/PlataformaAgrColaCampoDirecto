@@ -1,0 +1,32 @@
+# ----------------------------------------------------------------------
+# .dockerignore - CampoBodega Frontend
+# ----------------------------------------------------------------------
+node_modules/
+npm-debug.log
+README.md
+.env
+.env.local
+.env.*.local
+dist/
+build/
+*.log
+.DS_Store
+.git/
+.gitignore
+docker-compose*.yml
+Dockerfile
+nginx.conf
+backup.sh
+docs/
+tests/
+*.md
+*.ts
+*.tsx
+vitest.config.*
+tsconfig*.json
+eslint.config.*
+playwright.config.*
+tests/e2e/
+test-results/
+playwright-report/
+coverage/

@@ -1,0 +1,30 @@
+# ----------------------------------------------------------------------
+# .dockerignore - CampoBodega API (server/)
+# ----------------------------------------------------------------------
+node_modules/
+npm-debug.log
+README.md
+.env
+.env.local
+.env.*.local
+dist/
+build/
+*.log
+.DS_Store
+.git/
+.gitignore
+docker-compose*.yml
+Dockerfile
+backup.sh
+docs/
+tests/
+*.md
+*.ts
+vitest.config.*
+tsconfig*.json
+eslint.config.*
+playwright.config.*
+tests/e2e/
+test-results/
+playwright-report/
+coverage/

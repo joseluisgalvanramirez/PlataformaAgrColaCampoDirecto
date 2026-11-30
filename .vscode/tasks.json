@@ -1,0 +1,180 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Vite: dev server",
+      "type": "process",
+      "command": "corepack",
+      "args": ["pnpm", "dev"],
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "vite",
+        "fileLocation": ["relative", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.*)\\((\\d+):(\\d+)\\):\\s+(.*)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "message": 4
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "VITE v",
+          "endsPattern": "http://localhost"
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Vite: build",
+      "type": "process",
+      "command": "corepack",
+      "args": ["pnpm", "build"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$tsc"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Vite: typecheck",
+      "type": "process",
+      "command": "corepack",
+      "args": ["pnpm", "typecheck"],
+      "problemMatcher": ["$tsc"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Vite: check",
+      "type": "process",
+      "command": "corepack",
+      "args": ["pnpm", "check"],
+      "problemMatcher": ["$tsc"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "Oxfmt: format",
+      "type": "process",
+      "command": "corepack",
+      "args": ["pnpm", "format"],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "clear": true
+      }
+    },
+    {
+      "label": "CampoBodega: aplicar migraciones",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["pnpm", "db:migrate"],
+      "isBackground": false,
+      "problemMatcher": []
+    },
+    {
+      "label": "CampoBodega: verificación completa",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["pnpm", "check:all"],
+      "isBackground": false,
+      "problemMatcher": ["$tsc"],
+      "group": "test"
+    },
+    {
+      "label": "CampoBodega: gate final",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["pnpm", "check:all"],
+      "isBackground": false,
+      "problemMatcher": ["$tsc"],
+      "group": "test"
+    },
+    {
+      "label": "CampoBodega: servidor tests confirm",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["pnpm", "server:test"],
+      "isBackground": false,
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "CampoBodega: frontend tests",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["pnpm", "test"],
+      "isBackground": false,
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "CampoBodega: frontend tests sequential",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["pnpm", "test"],
+      "isBackground": false,
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "CampoBodega: frontend test cleanup",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["pnpm", "test"],
+      "isBackground": false,
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "CampoBodega: tests de selectors",
+      "type": "shell",
+      "command": "corepack",
+      "args": [
+        "pnpm",
+        "exec",
+        "vitest",
+        "run",
+        "src/screens/Sale.test.tsx",
+        "src/screens/Users.test.tsx"
+      ],
+      "isBackground": false,
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "CampoBodega: frontend suite final",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["pnpm", "test"],
+      "isBackground": false,
+      "problemMatcher": [],
+      "group": "test"
+    },
+    {
+      "label": "CampoBodega: check all verificación final",
+      "type": "shell",
+      "command": "corepack",
+      "args": ["pnpm", "check:all"],
+      "isBackground": false,
+      "problemMatcher": ["$tsc"],
+      "group": "test"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+# ----------------------------------------------------------------------
+# CampoBodega · Docker Compose Producción
+# ----------------------------------------------------------------------
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: campobodega-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-campobodega}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - campobodega_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-campobodega}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: campobodega-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-campobodega}
+      JWT_SECRET: ${JWT_SECRET}
+      PORT: 3001
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost}
+      NODE_ENV: production
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost}
+      PAYMENT_PROVIDER: ${PAYMENT_PROVIDER:-manual}
+      MP_ACCESS_TOKEN: ${MP_ACCESS_TOKEN}
+      MP_PUBLIC_KEY: ${MP_PUBLIC_KEY}
+      INVOICE_PROVIDER: ${INVOICE_PROVIDER:-null}
+      FACTURAMA_API_KEY: ${FACTURAMA_API_KEY}
+      FACTURAMA_API_SECRET: ${FACTURAMA_API_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+    ports:
+      - "${API_PORT:-3001}:3001"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: campobodega-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${WEB_PORT:-80}:80"
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost}
+
+volumes:
+  campobodega_pgdata:
